@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Clicker Futebol Manager</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b6623">
+
+<style>
+body{
+  margin:0;
+  background:linear-gradient(180deg,#0b6623,#013220);
+  font-family:Arial,sans-serif;
+  color:white;
+  text-align:center;
+}
+h1{margin:6px;}
+#top{
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+}
+#shield{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#fff,#ddd);
+  color:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+}
+.panel{
+  background:#000000aa;
+  margin:8px;
+  padding:10px;
+  border-radius:15px;
+}
+#xpBar{
+  width:85%;
+  height:16px;
+  background:#222;
+  margin:6px auto;
+  border-radius:10px;
+  overflow:hidden;
+}
+#xpFill{
+  height:100%;
+  background:linear-gradient(90deg,#00ff66,#66ff99);
+  width:0%;
+}
+#score{font-size:24px;margin:6px;}
+button{
+  padding:8px 16px;
+  font-size:14px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ffd700,#ffb700);
+}
+button:active{transform:scale(0.95);}
+.shop{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:10px;
+}
+.card{
+  background:linear-gradient(180deg,#111,#000);
+  border-radius:15px;
+  padding:10px;
+  box-shadow:0 4px 10px #000;
+}
+.card h4{margin:5px;font-size:15px;}
+.card p{margin:4px;font-size:13px;}
+</style>
+</head>
+
+<body>
+
+<h1> Futebol Manager Clicker</h1>
+
+<div id="top">
+  <div id="shield">FC</div>
+  <div>
+    Temp <span id="season">1</span><br>
+    <span id="league">Bronze</span> Div <span id="division">3</span><br>
+    OVR <span id="teamOvr">50</span>
+  </div>
+</div>
+
+<div class="panel">
+Nível <span id="level">1</span> | XP <span id="xp">0</span>/<span id="xpMax">50</span>
+<div id="xpBar"><div id="xpFill"></div></div>
+</div>
+
+<div id="score">Moedas: 0</div>
+
+<button onclick="clickPlay()">CHUTAR </button>
+
+<script>
+let coins=0, clickPower=1;
+let level=1, xp=0, xpMax=50;
+let season=1, division=3;
+let teamOvr=50;
+
+function updateUI(){
+  score.innerText="Moedas: "+coins;
+  levelEl.innerText=level;
+  xpEl.innerText=xp;
+  xpMaxEl.innerText=xpMax;
+  xpFill.style.width=(xp/xpMax*100)+"%";
+  seasonEl.innerText=season;
+  divisionEl.innerText=division;
+  teamOvrEl.innerText=teamOvr;
+}
+
+const score=document.getElementById("score");
+const levelEl=document.getElementById("level");
+const xpEl=document.getElementById("xp");
+const xpMaxEl=document.getElementById("xpMax");
+const xpFill=document.getElementById("xpFill");
+const seasonEl=document.getElementById("season");
+const divisionEl=document.getElementById("division");
+const teamOvrEl=document.getElementById("teamOvr");
+
+function clickPlay(){
+  coins+=clickPower;
+  xp+=5;
+  if(xp>=xpMax){
+    xp=0;
+    level++;
+    xpMax+=30;
+    clickPower++;
+  }
+  updateUI();
+}
+
+updateUI();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>
